@@ -1,0 +1,22 @@
+# Dataset (download from Kaggle, never commit)
+data/
+chest_xray/
+*.zip
+
+# Model weights
+*.h5
+*.keras
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+kaggle.json
+.env
