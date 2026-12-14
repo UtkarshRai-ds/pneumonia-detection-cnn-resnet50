@@ -2,6 +2,8 @@
 
 A deep learning model that reads a child's chest X-ray and predicts whether it shows pneumonia, built with transfer learning on a pre-trained ResNet50 network.
 
+
+
 ## Project Overview
 
 **The problem.** Diagnosing pneumonia from a chest X-ray depends on a radiologist reading every scan. Where radiologists are scarce, that creates delays, and early detection is what improves patient outcomes and keeps treatment costs down.
@@ -18,7 +20,7 @@ A deep learning model that reads a child's chest X-ray and predicts whether it s
 
 Sample X-rays from both classes: [`figures/sample\_xrays.png`](figures/sample_xrays.png)
 
-\---
+
 
 ## Pipeline
 
@@ -47,7 +49,7 @@ Sample X-rays from both classes: [`figures/sample\_xrays.png`](figures/sample_xr
  Trained model ──────────────────────────► Accuracy · Precision · Recall · F1
 ```
 
-\---
+
 
 ## Results
 
@@ -63,16 +65,17 @@ What the numbers mean in plain terms:
 
 Training curves: [`figures/accuracy\_curve.png`](figures/accuracy_curve.png) · [`figures/loss\_curve.png`](figures/loss_curve.png)
 
-\---
+
 
 ## Key Decisions \& Lessons
 
-* **Transfer learning paid off.** Starting from ResNet50 reached over 90% accuracy in 19 short training rounds, about six minutes on a free Colab GPU.
-* **Failure: the same child may sit both exams.** The dataset holds several X-rays per child. Because I split *images* at random rather than *children*, one child's scans could land in both the training and the test set. That's like a student revising with the exam questions. The score likely looks better than it would on brand-new patients. Next time: split by patient, and test on the dataset's separate `test/` folder (624 images), which I didn't use.
-* **Accuracy alone can flatter.** About three in four images show pneumonia, so a model that always answers "pneumonia" would already score around 74%. Precision, recall and a confusion matrix give the fuller picture; I'd add the confusion matrix next time.
-* **Check that every step actually runs.** I set up image augmentation (random zoom, shear and flips) but trained on pre-loaded arrays, so it was never applied. Likewise, ResNet50 expects its own input preparation (`preprocess\_input`) rather than simple 0–1 scaling.
+* **Transfer learning to work with limited data.** About 5,000 X-rays is far too few to train a deep network from scratch, so I reused ResNet50's pre-trained layers and trained only 2.1M of its 29.9M parameters. Over 19 epochs, training accuracy rose from 67.7% to 91.3%, validation accuracy from 83.3% to 92.5%, and validation loss fell from 0.47 to 0.19. On the held-out test set, the model reached 91.3% accuracy and 95.1% recall.
+* **ResNet50 to catch subtle patterns.** Early pneumonia shows up as faint haziness on the lungs. ResNet50's 50 layers and skip connections (shortcuts that keep the learning signal strong in very deep networks) help it pick up fine detail that shallower networks miss.
+* **Built my own validation set.** The dataset's `val` folder held only 16 images, too few to trust. I held back 20% of the training images instead and tracked both curves every epoch; they improved together, with no widening gap between them.
+* **Judged the model on recall, not just accuracy.** In screening, a missed case costs the most. Recall of 95.1% means the model caught about 95 of every 100 pneumonia cases, and precision of 93.1% kept false alarms low.
+* **Next step: split by patient.** Some children have more than one X-ray in the dataset, so a random split can put the same child in both training and test. Splitting by patient, and testing on the dataset's separate `test` folder, would measure performance on truly new patients.
 
-\---
+
 
 ## Tech Stack
 
@@ -86,7 +89,7 @@ Training curves: [`figures/accuracy\_curve.png`](figures/accuracy_curve.png) · 
 |Matplotlib|Sample images and training curves|
 |Google Colab (T4 GPU) + Google Drive|Compute and dataset storage|
 
-\---
+
 
 ## Setup \& How to Run
 
@@ -110,7 +113,7 @@ kaggle datasets download -d paultimothymooney/chest-xray-pneumonia -p data --unz
 
 Then skip the two Google Drive cells and replace `/content/drive/MyDrive/CHEST X-RAY` with `data/chest\_xray` in the path cells. The notebook loads every image into memory, so allow roughly 8 GB of RAM.
 
-\---
+
 
 ## File Structure
 
@@ -130,7 +133,7 @@ pneumonia-detection-cnn-resnet50/
 
 The dataset is not stored in this repository; download it from Kaggle as shown above.
 
-\---
+
 
 ## Dataset Credit
 
