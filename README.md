@@ -1,6 +1,6 @@
 # Pneumonia Detection with a CNN (ResNet50)
 
-A deep learning model that reads a child's chest X-ray and predicts whether it shows pneumonia, built with transfer learning on a pre-trained ResNet50 network
+A deep learning model that reads a child's chest X-ray and predicts whether it shows pneumonia, built with transfer learning on a pre-trained ResNet50 network..
 
 
 
