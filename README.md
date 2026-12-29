@@ -6,7 +6,7 @@ A deep learning model that reads a child's chest X-ray and predicts whether it s
 
 ## Project Overview
 
-**The problem.** Diagnosing pneumonia from a chest X-ray depends on a radiologist reading every scan. Where radiologists are scarce, that creates delays, and early detection is what improves patient outcomes and keeps treatment costs down..
+**The problem.** Diagnosing pneumonia from a chest X-ray depends on a radiologist reading every scan. Where radiologists are scarce, that creates delays, and early detection is what improves patient outcomes and keeps treatment costs down.
 
 **The question.** Can a model sort X-rays fast enough to flag likely pneumonia cases, so specialists review those first?
 
