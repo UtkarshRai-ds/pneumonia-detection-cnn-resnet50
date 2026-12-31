@@ -16,7 +16,7 @@ A deep learning model that reads a child's chest X-ray and predicts whether it s
 
 **The output.** A score between 0 and 1 for each X-ray. Above 0.5, the image is classed as pneumonia.
 
-**Key design decision: transfer learning.** Training a deep network from scratch normally needs far more than 5,000 images. Instead, I started from ResNet50, a 50-layer network already trained on over a million everyday photos, so it already recognises edges, textures and shapes. I kept those layers frozen and trained only a small new decision layer on top: 2.1 million of the model's 29.9 million parameters.
+**Key design decision: transfer learning.** Training a deep network from scratch normally needs far more than 5,000 images. Instead, I started from ResNet50, a 50-layer network already trained on over a million everyday photos, so it already recognises edges, textures and shapes. I kept those layers frozen and trained only a small new decision layer on top: 2.1 million of the model's 29.9 million parameters..
 
 Sample X-rays from both classes: [`figures/sample\_xrays.png`](figures/sample_xrays.png)
 
